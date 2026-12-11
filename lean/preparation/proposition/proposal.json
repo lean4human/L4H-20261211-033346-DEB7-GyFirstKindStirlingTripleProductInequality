@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c(m,k)$ denote the unsigned Stirling number of the first kind, which counts permutations of $m$ elements with exactly $k$ cycles.",
+      "id": "unsigned-first-kind-count",
+      "lean_fragment": "  let c : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun m prev k =>\n        match k with\n        | 0 => 0\n        | k + 1 => prev k + m * prev (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m,k\\in\\mathbb N$ (including zero), use the ordinary unsigned Stirling numbers, with the recurrence\n\n$$\nc(0,0)=1,\\quad c(0,k+1)=0,\\quad c(m+1,0)=0,\\quad\nc(m+1,k+1)=c(m,k)+m\\,c(m,k+1).\n$$",
+      "id": "count-recurrence-and-domain",
+      "lean_fragment": "  let c : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun m prev k =>\n        match k with\n        | 0 => 0\n        | k + 1 => prev k + m * prev (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for all integers $n,p,j$ with $1\\le j\\le p\\le n$,",
+      "id": "ordered-integer-triples",
+      "lean_fragment": "  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc(p-1,j-1)\\,c(n-1,p-1)\\,c(n,j)\n\\;\\le\\;\nc(p,j)\\,c(n,p)\\,c(n-1,j-1).\n$$",
+      "id": "first-kind-triple-product-direction",
+      "lean_fragment": "    c (p - 1) (j - 1) * c (n - 1) (p - 1) * c n j ≤\n      c p j * c n p * c (n - 1) (j - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28e46a6d16b47e723e03c3aeb93daf476c27fd21",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the unsigned first-kind counts by their zero cases and ordinary recurrence. The weak product inequality expresses the proposed monotonicity and includes the boundary cases where a ratio is undefined.",
+      "credit": "René Gy posed the first-kind inequality as the second assertion of Conjecture 2.1 in section two, page four of On Certain Products of Three Stirling Numbers. Gy proved special cases through the elementary symmetric polynomial comparison in Theorem 3.1.",
+      "motivation": "René Gy observed numerically that the first-kind Stirling lower bound for a fixed binomial coefficient increased as the three count indices advanced together. The conjecture asks whether that lower bound is always nondecreasing wherever both ratios are defined.",
+      "statement": "Let $c(m,k)$ denote the unsigned Stirling number of the first kind, which counts permutations of $m$ elements with exactly $k$ cycles. Prove that for all integers $n,p,j$ with $1\\le j\\le p\\le n$,\n\n$$\nc(p-1,j-1)\\,c(n-1,p-1)\\,c(n,j)\n\\;\\le\\;\nc(p,j)\\,c(n,p)\\,c(n-1,j-1).\n$$",
+      "title": "Gy’s first-kind Stirling triple-product conjecture"
+    },
+    "zh": {
+      "contribution": "形式化通过零行、零列及递推关系定义无符号第一类斯特林数，用三重积之间的小于等于关系表达下界的单调性，并涵盖比值无定义时的边界情形。",
+      "credit": "勒内·吉在《论三个斯特林数的某些乘积》第 2 节第 4 页提出了猜想 2.1 的第二条不等式，并在定理 3.1 中通过初等对称多项式的比较证明若干特例。",
+      "motivation": "勒内·吉的数值观察表明，三个计数指标同时增加时，第一类斯特林数给出的固定二项式系数下界会上升。猜想追问前后两式的比值都有定义时，该下界是否总是不减。",
+      "statement": "设 $c(m,k)$ 为无符号第一类斯特林数，即 $m$ 个元素的置换中恰好有 $k$ 个循环的置换数。证明对所有满足 $1\\le j\\le p\\le n$ 的整数 $n,p,j$，都有\n\n$$\nc(p-1,j-1)\\,c(n-1,p-1)\\,c(n,j)\n\\;\\le\\;\nc(p,j)\\,c(n,p)\\,c(n-1,j-1).\n$$",
+      "title": "Gy 的第一类斯特林数三重积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033346-DEB7-GyFirstKindStirlingTripleProductInequality",
+  "review_scope": {
+    "boundary_cases": "Cycle index one and equal adjacent indices give equality. The product applies at the smallest ordered triple and also at zero-factor instances with undefined ratios.",
+    "correspondence": {
+      "conclusion": "The first-kind product with the first two pairs shifted lies weakly below the product with the last pair shifted. The order and arguments of the six counts agree with Gy’s display.",
+      "correspondence": "The bilingual statements preserve the same indices and comparison. The common frozen assumptions section gives the same natural-number domain and recurrence as both service locales.",
+      "definitions": "The permutation count is unsigned. The ordinary generating product on page six gives the same recurrence and values at zero as the Lean function.",
+      "hypotheses": "All three indices are universally quantified in Gy’s order chain. The first bound implies positivity, so natural numbers give the same instances.",
+      "reviewer": "site-review-fy5fJ_KdWq4hpJ2xd1YESp5F3pIRnHTMs0zTZEzfSwQ",
+      "scope": "The assertion is the separately stated ordinary first-kind comparison. Gy’s polynomial generalizations and coefficient questions have their own locations and hypotheses.",
+      "source_statement": "René Gy, On Certain Products of Three Stirling Numbers, section two, page four, Conjecture 2.1, second inequality, uses ordinary first-kind Stirling numbers."
+    },
+    "dependencies": "The target imports Mathlib and defines unsigned first-kind counts by natural-number recursion. The inequality uses natural multiplication and order.",
+    "domains": "The comparison indices are positive by their bounds. The count arguments are natural numbers including zero, so shifts by one give the usual predecessors.",
+    "nonvacuity": "The largest index four, middle index three and cycle index two satisfy all three guards strictly. The left and right products there are thirty-three and thirty-six.",
+    "preparer": "site-publication-28e46a6d16b47e723e03c3aeb93daf476c27fd21",
+    "reviewer": "site-review-fy5fJ_KdWq4hpJ2xd1YESp5F3pIRnHTMs0zTZEzfSwQ",
+    "source_sha256": "3af8a66e824276d50d532e3239056427346b45a18aee765792f1e5f10978705a",
+    "target_digest": "7ed96b98d538d874d8ec0200e29e44989282123c74401a3b68d82463edbda75a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 2, page 4, second inequality of Conjecture 2.1.",
+    "path": "README.md",
+    "prior_credit": "René Gy posed this inequality in Conjecture 2.1. The elementary symmetric polynomial result in Theorem 3.1 yields special cases.",
+    "revision": "28e46a6d16b47e723e03c3aeb93daf476c27fd21",
+    "sha256": "3af8a66e824276d50d532e3239056427346b45a18aee765792f1e5f10978705a"
+  },
+  "source_digest": "3af8a66e824276d50d532e3239056427346b45a18aee765792f1e5f10978705a",
+  "sources": {
+    "README.md": {
+      "sha256": "3af8a66e824276d50d532e3239056427346b45a18aee765792f1e5f10978705a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let c : ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ)\n      (fun k => if k = 0 then 1 else 0)\n      (fun m prev k =>\n        match k with\n        | 0 => 0\n        | k + 1 => prev k + m * prev (k + 1))\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    c (p - 1) (j - 1) * c (n - 1) (p - 1) * c n j ≤\n      c p j * c n p * c (n - 1) (j - 1)\n",
+    "state": "preparing",
+    "target_digest": "7ed96b98d538d874d8ec0200e29e44989282123c74401a3b68d82463edbda75a"
+  },
+  "target_id": "proposition"
+}

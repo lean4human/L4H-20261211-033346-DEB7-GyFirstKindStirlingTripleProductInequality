@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is one empty permutation. A nonempty permutation has at least one cycle, and the recurrence also gives zero whenever the cycle count exceeds the row.",
+      "clause": "unsigned-first-kind-count",
+      "conclusion": "The local Lean function returns the unsigned number of permutations with the specified cycle count, consistent with the square-bracket notation of the paper.",
+      "definitions": "The empty permutation has zero cycles. Adding one element makes it a singleton cycle or inserts it after one of the old elements. These alternatives give exactly the two terms of the successor clause.",
+      "dependencies": "Lean uses natural-valued recursion. The source interpretation follows from cycle insertion or from the stated generating function for first-kind numbers.",
+      "hypotheses": "The count definition is total on natural pairs. The ordered-triple hypotheses restrict its uses in the inequality and are unnecessary for defining the count.",
+      "nonvacuity": "The recursion gives one permutation of one element with one cycle and three permutations of three elements with two cycles.",
+      "quantifiers": "The count is defined for each natural row and column, including zero, so it can be used on both the original and predecessor indices.",
+      "scope_and_credit": "The first-kind numbers in the page-two square brackets and the page-six generating product are the ordinary unsigned counts. The manuscript identifies them through their permutation interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the positive columns vanish. At any positive row the zero column vanishes. The first successor row therefore has a single nonzero entry in column one.",
+      "clause": "count-recurrence-and-domain",
+      "conclusion": "The initial conditional, the zero case of the match, and its successor case implement precisely the three initial values and successor formula in the frozen manuscript.",
+      "definitions": "The empty generating product has constant coefficient one and no higher coefficients. Multiplying the product for a row by the variable plus the row index gives the stated successor coefficient rule.",
+      "dependencies": "Natural number addition and multiplication implement the coefficient calculation. The paper’s ordinary first-kind generating function on page six fixes the normalization.",
+      "hypotheses": "Both recurrence indices range over natural numbers including zero, as required to supply the predecessor entries that appear in the displayed inequality.",
+      "nonvacuity": "The recursion determines the whole table from the empty row. For example the coefficient of degree two in the third row is three.",
+      "quantifiers": "The zero-row condition applies to every column. Each natural predecessor row supplies the zero and successor columns of the next row.",
+      "scope_and_credit": "The recurrence restates the coefficients of Gy’s cited standard generating product on page six. It supplies the count table used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparisons retain equal neighboring indices and the cycle index one. Every predecessor occurring in the conclusion subtracts one from a positive integer.",
+      "clause": "ordered-integer-triples",
+      "conclusion": "For every triple satisfying the three implications, Lean requires the single first-kind inequality exactly on Gy’s full stated range.",
+      "definitions": "The order is the usual weak order on indices, and positive integer indices identify with the corresponding natural numbers.",
+      "dependencies": "The transfer from integers to naturals uses positivity and the usual order. The target uses no additional positivity hypotheses on first-kind coefficients.",
+      "hypotheses": "The successive implications state that the cycle index is at least one, the middle index is at least the cycle index, and the largest index is at least the middle index.",
+      "nonvacuity": "The admissible domain contains the triple of ones and strict triples such as four, three, and two in the order of the Lean binders.",
+      "quantifiers": "Gy ranges over all integer triples in the given chain. Every such triple is positive, so natural quantifiers and the three Lean order implications have the same domain.",
+      "scope_and_credit": "The common sentence opening Gy’s Conjecture 2.1 supplies this domain. The second inequality uses it independently of the first, second-kind inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal adjacent indices the diagonal factors are one and the remaining factors agree. At cycle index one and middle index larger than one, both products have a positive-size zero-column factor. At middle index one, the two products have the same factors.",
+      "clause": "first-kind-triple-product-direction",
+      "conclusion": "The first two left factors shift both arguments down by one. The last left factor uses the largest and cycle indices directly. On the right the first two factors are unshifted and the last is shifted. Lean and Gy both use the weak less-than-or-equal sign.",
+      "definitions": "Each occurrence of the local count has its row argument first and its cycle argument second. The paper’s square brackets denote that same count.",
+      "dependencies": "Whenever the two denominators are positive, clearing them in the consecutive lower-bound ratios gives precisely the two products. The natural-number comparison also includes zero-factor cases.",
+      "hypotheses": "The three ordered-index hypotheses imply that all predecessor indices in the two products are nonnegative and remove any ambiguity from natural subtraction.",
+      "nonvacuity": "At largest index four, middle index three, and cycle index two, the left product has factors one, three, and eleven. The right product has factors three, six, and two. The products are thirty-three and thirty-six.",
+      "quantifiers": "The displayed comparison is the consequent for every ordered triple of the previous clause, including the endpoint cases of the source conjecture.",
+      "scope_and_credit": "René Gy posed this exact first-kind product in the second inequality of Conjecture 2.1. Theorem 3.1 covers special cases. The later coefficient log-concavity question has separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b31a20787fa807ada48b5882d79d61b221b313c18efa6d6448e903a756ca4a5",
+  "repository": "lean4human/L4H-20261211-033346-DEB7-GyFirstKindStirlingTripleProductInequality",
+  "reviewer_operation": "site-review-fy5fJ_KdWq4hpJ2xd1YESp5F3pIRnHTMs0zTZEzfSwQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original journal statement gives a common index chain followed by two separate comparisons of triple products. The frozen manuscript captures the second, including each shifted and unshifted pair and the weak direction. Its unsigned first-kind definition matches the generating product on page six, including the zero cases. Lean retains every admissible triple. The decoded bilingual formulas agree with the frozen manuscript and Lean. The special cases on pages seven through twelve and the independent question on page sixteen have their own scopes.",
+  "source_digest": "3af8a66e824276d50d532e3239056427346b45a18aee765792f1e5f10978705a",
+  "target_id": "proposition"
+}

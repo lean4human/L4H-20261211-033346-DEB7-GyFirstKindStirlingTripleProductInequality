@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033346-DEB7-GyFirstKindStirlingTripleProductInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c(m,k)$ denote the unsigned Stirling number of the first kind, which counts permutations of $m$ elements with exactly $k$ cycles. Prove that for all integers $n,p,j$ with $1\\le j\\le p\\le n$,\n\n$$\nc(p-1,j-1)\\,c(n-1,p-1)\\,c(n,j)\n\\;\\le\\;\nc(p,j)\\,c(n,p)\\,c(n-1,j-1).\n$$",
+          "title": "Gy’s first-kind Stirling triple-product conjecture",
+          "value": "The conjecture states that the first-kind Stirling upper bound for a binomial coefficient is nondecreasing as the three Stirling indices increase by one together. It isolates a concrete case of Gy’s inequalities for products of elementary symmetric polynomials."
+        },
+        "zh": {
+          "statement": "设 $c(m,k)$ 为无符号第一类斯特林数，即 $m$ 个元素的置换中恰好有 $k$ 个循环的置换数。证明对所有满足 $1\\le j\\le p\\le n$ 的整数 $n,p,j$，都有\n\n$$\nc(p-1,j-1)\\,c(n-1,p-1)\\,c(n,j)\n\\;\\le\\;\nc(p,j)\\,c(n,p)\\,c(n-1,j-1).\n$$",
+          "title": "Gy 的第一类斯特林数三重积猜想",
+          "value": "这个猜想断言，构成第一类斯特林数上界的三个指标同时增加一时，对固定二项式系数的上界不减。它是 Gy 关于初等对称多项式乘积不等式的一个具体情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 2, page 4, second inequality of Conjecture 2.1.",
+        "path": "README.md",
+        "prior_credit": "René Gy posed this inequality in Conjecture 2.1. The elementary symmetric polynomial result in Theorem 3.1 yields special cases.",
+        "revision": "3ec8fd62a838acc8a8dddbeff798815668d99406",
+        "sha256": "f34c6de4e175f5c73fe2023c878e8e3cdbcea6f24217c14c48904de039f27739"
+      },
+      "state": "preparing",
+      "target_digest": "7ed96b98d538d874d8ec0200e29e44989282123c74401a3b68d82463edbda75a"
+    }
+  }
 }
